@@ -10,7 +10,7 @@ def main():
 	print flipped
 	decimal = [int("0x" + flipped[i], 16) for i in xrange(4)]
 	print "Server IP: {}".format('.'.join([str(x) for x in decimal]))
-	sec_last = code[-1][0]
+	sec_last = code[-1][1]
 	print 'from: {}'.format(sec_last)
 	if ord('0') <= ord(sec_last) <= ord('9'):
 		to_int = ord(sec_last) - ord('0')
@@ -25,7 +25,7 @@ def main():
 	print 'to: {}'.format(sec_last)
 	new_code = code
 	sec_list = list(new_code[-1])
-	sec_list[0] = sec_last
+	sec_list[1] = sec_last
 	new_code[-1] = ''.join(sec_list)
 	print "Other team link: http://diep.io/#{}".format(''.join(new_code))
 
